@@ -109,6 +109,11 @@
     left: 15px;
     position: absolute;
 }
+.menubtn{
+    bottom: 13px;
+    right: 160px;
+    position: absolute;
+}
 .item img{
     position: absolute;
     right:0;
@@ -119,11 +124,7 @@
     border-radius: 0 15px 15px 0;
 }
 .item:hover{
-    filter: brightness(0.95);
-    border-color:black;
-}
-.item:active{
-    filter: brightness(0.8);
+    filter: brightness(0.98);
     border-color:black;
 }
 .menuitems{
