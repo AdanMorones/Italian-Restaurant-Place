@@ -1,4 +1,51 @@
-/* changes from Ashley Rivera Ruiz 10/14/2026 */
+/* changes from Ashley Rivera Ruiz 11/10/2026 */
+
+.popup{
+    box-sizing: border-box;
+    position: fixed;
+    z-index: 999;
+    height: 250px;
+    width: 500px;
+    top: 50%;
+    left: 50%;
+    margin-left:-250px;
+    margin-top:-125px;
+    background-color: white;
+    border: 1.5px solid rgba(0, 0, 0, 0.228);
+    border-radius: 15px;
+    padding: 50px;
+    text-align: center;
+    transform: scale(0);
+    transition: 0.5s ease-in-out;
+}
+
+.popup.active {
+    transform: scale(1);
+}
+
+#overlay {
+    position:fixed;
+    z-index: 900;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    opacity: 0;
+    transition: 0.5s ease-in-out;
+}
+
+#overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.errorText {
+    color: darkred;
+    text-align: center;
+    font-size: larger;
+}
 
 .topstuff{
     z-index: 999;
@@ -9,14 +56,9 @@
 
 /* about */
 .aboutImage{
-    background-image: url(/img/about.png);
-    background-size: cover;
     position: absolute;
-    left: 0;
-    right: 0;
-    z-index: 2;
-    display: block;
-    height:450px;
+    width:100%;
+    object-fit: cover;
 }
 .aboutContent{
     position: absolute;
@@ -67,19 +109,22 @@
     left: 15px;
     position: absolute;
 }
+.menubtn{
+    bottom: 13px;
+    right: 160px;
+    position: absolute;
+}
 .item img{
     position: absolute;
     right:0;
     top:0;
     height:100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 0 15px 15px 0;
 }
 .item:hover{
-    filter: brightness(0.95);
-    border-color:black;
-}
-.item:active{
-    filter: brightness(0.8);
+    filter: brightness(0.98);
     border-color:black;
 }
 .menuitems{
@@ -155,7 +200,7 @@ button,input,select,textarea,optgroup{font:inherit;margin:0}
 optgroup{font-weight:bold}
 button,input{overflow:visible}
 button,select{text-transform:none}
-button,[type=button],[type=reset],[type=submit]{-webkit-appearance:button}
+button,[type=button],[type=reset],[type=submit]{}
 button::-moz-focus-inner,[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner{border-style:none;padding:0}
 button:-moz-focusring,[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring{outline:1px dotted ButtonText}
 fieldset{border:1px solid #c0c0c0;margin:0 2px;padding:.35em .625em .75em}
