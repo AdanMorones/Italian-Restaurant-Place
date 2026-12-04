@@ -24,11 +24,19 @@ h1,h2,h3,h4,h5,h6 {font-family:serif;letter-spacing:5px}
   <a href="index.php" class="w3-button">Mamma Mia</a>
 
   <nav class="w3-flex w3-hide-small" style="margin-left:auto">
+    <?php
+      if(isset($_SESSION["admin"])){
+        if($_SESSION["admin"]==1){
+          echo "<a href='admin.php' class='w3-button'>Admin</a>";
+        }
+      }
+    ?>
     <a href="index.php#about" class="w3-button">About</a>
     <a href="menu.php" class="w3-button">Menu</a>
     <?php
       if(isset($_SESSION["uid"])){
         echo "<a href='your-order.php' class='w3-button'>Your Order</a>";
+        echo "<a href='order-history.php' class='w3-button'>Order History</a>";
         echo "<a href='../includes/logout.inc.php' class='w3-button'>Log Out</a>";
       }
       else {
@@ -36,7 +44,6 @@ h1,h2,h3,h4,h5,h6 {font-family:serif;letter-spacing:5px}
         echo "<a href='login.php' class='w3-button'>Log In</a>";
       }
     ?>
-    <a href="index.php#contact" class="w3-button">Contact</a>
   </nav>
 </div>
 
