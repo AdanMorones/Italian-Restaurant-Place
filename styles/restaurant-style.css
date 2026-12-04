@@ -1,44 +1,35 @@
-/* changes from Ashley Rivera Ruiz 11/10/2026 */
-
-.popup{
-    box-sizing: border-box;
-    position: fixed;
-    z-index: 999;
-    height: 250px;
-    width: 500px;
-    top: 50%;
-    left: 50%;
-    margin-left:-250px;
-    margin-top:-125px;
-    background-color: white;
+/* changes from Ashley Rivera Ruiz 12/3/2026 */
+.orderDisplay {
     border: 1.5px solid rgba(0, 0, 0, 0.228);
     border-radius: 15px;
-    padding: 50px;
-    text-align: center;
-    transform: scale(0);
-    transition: 0.5s ease-in-out;
+    padding: 20px;
+    margin-bottom: 25px;
+    transition: 0.3s;
 }
 
-.popup.active {
-    transform: scale(1);
+.orderDisplay:hover{
+    border-color:black;
 }
 
-#overlay {
-    position:fixed;
-    z-index: 900;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    pointer-events: none;
-    opacity: 0;
-    transition: 0.5s ease-in-out;
+.orderInfo{
+    display: flex;
+    justify-content: space-between;
 }
 
-#overlay.active {
-    opacity: 1;
-    pointer-events: all;
+.orderInfo content{
+    line-height: 2.5em;
+    height: 2.5em;
+    padding-top:0;
+    box-sizing: border-box;
+}
+
+details content{
+    display:block;
+    margin-top: 15px;
+}
+
+summary{
+    cursor: pointer;
 }
 
 .errorText {
@@ -91,11 +82,9 @@
     padding: 15px;
     position: relative;
     height: 150px;
-    background-color: white;
     min-width: 350px;
     flex: 1 1 0;
     transition: 0.3s;
-    cursor: pointer;
 }
 .item h4{
     line-height: 0.5em;;
@@ -124,7 +113,6 @@
     border-radius: 0 15px 15px 0;
 }
 .item:hover{
-    filter: brightness(0.98);
     border-color:black;
 }
 .menuitems{
