@@ -19,7 +19,7 @@ $resultCheck = mysqli_num_rows($result);
 
 if($resultCheck > 0) {
     while($row = mysqli_fetch_assoc($result)){
-        $orders[] = $row;
+        $orders[] = $row; //stores all fetched data in a multidimensional array
     }
     
     $orderCount = 1;
