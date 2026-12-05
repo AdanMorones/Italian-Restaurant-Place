@@ -10,7 +10,7 @@
 <h1 class="w3-center">Order History</h1>
 <hr>
 
-<!-- The following code was copied from "your-order.php", then customized to fit -->
+<!-- The following code was copied from "admin.php", then customized to fit the functionality (Adan Morones 12/4/2026) -->
 <?php
 require_once '../includes/db.inc.php';
 
@@ -43,7 +43,7 @@ if($resultCheck > 0) {
         $total = 0;
 
         //html
-        echo "<form type='submit' action='../includes/order-update.inc.php' method='post' class=orderDisplay>";
+        echo "<div class=orderDisplay>";
         echo "<input type='hidden' name='orderNum' value='" . $orders[$arrayIndex]['order_number'] . "'>";
         echo "<div class='orderInfo'>";
         echo "<content>Your Order ID: " . $orders[$arrayIndex]['order_number'] . "</content>";
@@ -60,7 +60,7 @@ if($resultCheck > 0) {
                 echo "<content>Order closed</content>";
                 break;
             default:
-                echo "<content>Order error</content>";
+                echo "<input type='button' class='w3-button w3-light-grey orderBtn' name='order' onclick='document.location=`your-order.php`' value='Complete your order'>";
         }
 
         echo "</div><hr>";
@@ -80,7 +80,7 @@ if($resultCheck > 0) {
 
         echo "</details><hr>";
         echo "<content>Total:<br>$" . $total . "</content>";
-        echo "</div></form>";
+        echo "</div></div>";
     }
     
 }
