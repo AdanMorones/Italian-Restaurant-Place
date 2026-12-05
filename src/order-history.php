@@ -18,8 +18,6 @@ $sql = "SELECT orderID, order_number, order_status, menu_items.itemID, itemName,
 $result = mysqli_query($conn, $sql);
 $resultCheck = mysqli_num_rows($result);
 
-print_r($_SESSION);
-
 if($resultCheck > 0) {
     while($row = mysqli_fetch_assoc($result)){
         $orders[] = $row; //stores all fetched data in a multidimensional array
