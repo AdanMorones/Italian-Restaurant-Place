@@ -63,6 +63,7 @@ function loginUser($conn, $username, $pwd){
         session_start();
         $_SESSION["username"] = $userExists["userName"];
         $_SESSION["uid"] = $userExists["userID"];
+        $_SESSION["admin"] = $userExists["userAdmin"];
         header ("location: ../src/login.php?error=none");
         exit();
     }
@@ -145,4 +146,43 @@ function generateOrderNum($conn){
 
     $orderNum += 1;
     return $orderNum;
+}
+
+function updateOrderStatus($conn, $orderNum){
+
+    // first section determines if the status needs to become ready, closed, or reset
+
+    $orderStatus = 'ready'; // default to turning it into ready
+    $sql = "SELECT * FROM orders WHERE order_number = " . $orderNum . ";";
+    $result = mysqli_query($conn, $sql);
+    $resultCheck = mysqli_num_rows($result);
+
+    if($resultCheck > 0) {
+        while($row = mysqli_fetch_assoc($result)){
+            // since the default already accounts for turning it into ready, the 
+            // if statement only accounts for needing to turn it into closed or reset
+            if($row['order_status'] == 'ready'){
+                $orderStatus = 'closed'; 
+            }
+            else if($row['order_status'] == 'closed'){
+                $orderStatus = 'complete';
+            }
+        }
+    }
+
+    // second section proceeds to accessing the database and updating it
+
+    $sql = "UPDATE orders SET order_status = (?) WHERE order_number = " . $orderNum . ";";
+    $stmt = mysqli_stmt_init($conn);
+
+    if(!mysqli_stmt_prepare($stmt, $sql)){
+        header ("location: ../src/admin.php?error=stmtfailed");
+        exit();
+    }
+
+    mysqli_stmt_bind_param($stmt, "s", $orderStatus);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+    header ("location: ../src/admin.php?error=none");
+    exit();
 }
