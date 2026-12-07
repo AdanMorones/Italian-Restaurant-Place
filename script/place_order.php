@@ -3,8 +3,6 @@
 session_start();
 header('Content-Type: application/json');
 
-// If db.php is in the root and this file is in script/, use '../db.php'
-// If db.php is in the same folder, use 'db.php'
 require_once 'db.php';
 
 // 1. Guard check: Must be logged in
